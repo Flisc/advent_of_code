@@ -4,7 +4,7 @@ import pprint
 from python.day_12.Models import Direction
 
 PRINT_ENABLED = True
-file_name = '../../../python/day_12/example.txt'
+file_name = '../../../python/2024/day_12/example.txt'
 # file_name = 'input.txt'
 
 data = []
