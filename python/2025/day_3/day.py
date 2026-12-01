@@ -1,11 +1,12 @@
 from collections import defaultdict
 import pprint
 import math
-from itertools import combinations
+from itertools import combinations, permutations
+
 
 PRINT_ENABLED = True
-# file_name = './example.txt'
-file_name = './puzzle.txt'
+file_name = './example.txt'
+# file_name = './puzzle.txt'
 
 data = []
 ids_freq = {}
@@ -35,13 +36,19 @@ def part1():
     print('res=', sum)
 
 def part2():
-    for id in data:
-        ids_freq[id] = data.count(id)
-    ids_sorted_by_freq = dict(sorted(ids_freq.items(), key=lambda item: item[1], reverse=False))
-    # if PRINT_ENABLED:
-    #     print('ids=', ids_sorted_by_freq)
-    top_ids = list(map(int,ids_sorted_by_freq.keys()))[0:3]
-    result = math.prod(top_ids)
-    print('res=', result)
+    sum = 0
+    for line in data:
+        combinationss = []
+        print('line=', line)
+        for i, number in enumerate(line):
+            print('number=', number)
+            permut = list(permutations(line[i:], 12))
+            print('permutations=', permut.__len__())
+        # print('combinations=', combinationss)
+        # joltage = max(combinations)
+        # sum += joltage
+        # combinations = []
+        # print('max=', joltage, 'line=', i)
+    print('res=', sum)
 
-part1()
+part2()
