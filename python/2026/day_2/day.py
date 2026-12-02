@@ -9,7 +9,6 @@ file_name = './example.txt'
 
 data = []
 
-
 with open(file_name) as f:
     for line in f.read().strip().split('\n'):
         data.append(line)
@@ -28,8 +27,6 @@ def part1():
     # command = "vbgyor"
     command = "ggyogrvoogvorryrvgogovvggrggogoogoyvgggyggyyvoorggogovgggoovyrgvgrgvygvggyggogrorrogovvovoyvgoogvogygovygovovrvgyvooyooggvrgvogvroovgoggooygygrogooyvooygygogyyoyoorgvvvggorygoogggogovvyroggoggoggyggogrggyvggvvggoorggogvggorvrgvvoogoyrggyyyyyorrrvvvogygyvrvgovrgygyvgoovorgoyggvoygyrgggggyggogvoyggrgyggvogooorgvyogyoorgygggovgrvyooygoyorogggygyroororroygroyroygoryyogooggyygggyovgggoygyvrovvgrvgovoooorgggyvogvvvorvooggovoyyovyvgovvggovgvooooogorogogooygyovyvorgvoooooyoygvyyggggyogrvoyogogvgyrrvggygggyvgvggyggvggyyorrrgogogogvyyvvogyvoygyvyvvoyrrgvgvgggrgoyyoyygooggorooyrgorvooyrrygoogyroogggrorgggygogyoovgyrgyovgrvgovogryyvgygvgyvoggyrygyrgvooyoygvyrorvyoogrooyvyogogyyoggvgoorovovrgggoggvgyrggoygyggyrrgygvyoyooygrgvvgovgygoogvyrrgoovgvgryoggoggrogoyyrrvggogogoogrorovoooooyoyooooogrvgororyvoggrovrooogyvggrgorgygryvogvgogvooovoovggrggvgyvgyvyogoyovgvgogorvgvyovyryyggyggvgrovrvgvrgroyyrvrgyggygoygyvggrygoygogoggyvroygvgooryrgyyygyroygyovgo"
     while prev < len(line) and len(command) > 0:
-        # print(f"from: {line[prev]}, command: ", command[0])
-        # j=i
         while next < len(line):
             next += 1
             if line[next] == command[0]:
@@ -38,19 +35,37 @@ def part1():
                 prev = next
                 command = command[1:]
                 break
-            # else:
-            #     next+=1
 
     print('steps=', steps)
 
-# def part2():
-#     # for id in data:
-#     #     ids_freq[id] = data.count(id)
-#     # ids_sorted_by_freq = dict(sorted(ids_freq.items(), key=lambda item: item[1], reverse=False))
-#     # # if PRINT_ENABLED:
-#     # #     print('ids=', ids_sorted_by_freq)
-#     # top_ids = list(map(int,ids_sorted_by_freq.keys()))[0:3]
-#     # result = math.prod(top_ids)
-#     # print('res=', result)
+def part2():
+    line = data[0] * 10
+    steps = 0
+    prev = 0
+    next = 0
+    print(line[0], line[1])
+    command = "rybryb"
+    command_dict = {}
+    # command = "ggyogrvoogvorryrvgogovvggrggogoogoyvgggyggyyvoorggogovgggoovyrgvgrgvygvggyggogrorrogovvovoyvgoogvogygovygovovrvgyvooyooggvrgvogvroovgoggooygygrogooyvooygygogyyoyoorgvvvggorygoogggogovvyroggoggoggyggogrggyvggvvggoorggogvggorvrgvvoogoyrggyyyyyorrrvvvogygyvrvgovrgygyvgoovorgoyggvoygyrgggggyggogvoyggrgyggvogooorgvyogyoorgygggovgrvyooygoyorogggygyroororroygroyroygoryyogooggyygggyovgggoygyvrovvgrvgovoooorgggyvogvvvorvooggovoyyovyvgovvggovgvooooogorogogooygyovyvorgvoooooyoygvyyggggyogrvoyogogvgyrrvggygggyvgvggyggvggyyorrrgogogogvyyvvogyvoygyvyvvoyrrgvgvgggrgoyyoyygooggorooyrgorvooyrrygoogyroogggrorgggygogyoovgyrgyovgrvgovogryyvgygvgyvoggyrygyrgvooyoygvyrorvyoogrooyvyogogyyoggvgoorovovrgggoggvgyrggoygyggyrrgygvyoyooygrgvvgovgygoogvyrrgoovgvgryoggoggrogoyyrrvggogogoogrorovoooooyoyooooogrvgororyvoggrovrooogyvggrgorgygryvogvgogvooovoovggrggvgyvgyvyogoyovgvgogorvgvyovyryyggyggvgrovrvgvrgroyyrvrgyggygoygyvggrygoygogoggyvroygvgooryrgyyygyroygyovgo"
+    for c in command:
+        command_dict[c] = command_dict.get(c, 0) + 1
 
-part1()
+    print(command_dict)
+    print(f"commands-left = {anyCommandLeft(command_dict)}")
+
+    while prev < len(line) and len(command) > 0:
+        while next < len(line):
+            next += 1
+            if line[next] == command[0]:
+                steps += next - prev
+                print(f"prev = {line[prev]}, next = {line[next]} steps += {next - prev}")
+                prev = next
+                command = command[1:]
+                break
+
+    print('steps=', steps)
+
+def anyCommandLeft(command_dict):
+    return any(n != 0 for n in command_dict.values())
+
+part2()
