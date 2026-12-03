@@ -38,6 +38,7 @@ def checkCornersFrom(row, col):
 
 def checkRotatedCornersFrom(row, col):
     global global_counter
+    rotated_squares = 0
     # right_rotate with 1 row = 1
     """
     .#...
@@ -46,16 +47,22 @@ def checkRotatedCornersFrom(row, col):
     #....
     ...#.
     """
-    for shift in range(1, len(data)):
-        if row + shift < len(data) and col + shift < len(data):
-            if (data[row+1][col + shift] == "#" and data[row + shift][col-1] == "#" and data[row + shift+1][col + shift-1] == "#"):
-                global_counter += 1
+    # for shift in range(1, len(data)):
+    #     if row + shift < len(data) and col + shift < len(data):
+    #         if (data[row+1][col + shift] == "#" and data[row + shift][col-1] == "#" and data[row + shift+1][col + shift-1] == "#"):
+    #             global_counter += 1
     # _rotate = 2, shift = 2
-    for shift in range(1, len(data)):
-        if row + shift < len(data) and col + shift < len(data):
-            if (data[row+2][col + shift] == "#" and data[row + shift][col-1] == "#" and data[row + shift+1][col + shift-1] == "#"):
-                global_counter += 1
+    for s in range(1, len(data)):
+        if (is_tree(row + s, col - s) and is_tree(row + s, col + s)
+                and is_tree(row + 2 * s, col)):
+            global_counter += 1
+            rotated_squares += 1
 
+    print("rotated-squares= ", rotated_squares)
+
+
+def is_tree(r, c):
+    return 0 <= r < len(data) and 0 <= c < len(data[0]) and data[r][c] == "#"
 
 def displayTrees():
     GREEN = "\033[32m"
