@@ -1,4 +1,5 @@
 from collections import defaultdict
+from enum import Enum
 import pprint
 import math
 
@@ -68,4 +69,26 @@ def part2():
 def anyCommandLeft(command_dict):
     return any(n != 0 for n in command_dict.values())
 
-part2()
+# roygbv
+class Color(Enum):
+    R = 1
+    O = 2
+    Y = 3
+    G = 4
+    B = 5
+    V = 6
+
+ORDER = list(Color)
+N = len(ORDER)
+
+def distance(a, b):
+    return abs(ORDER.index(a) - ORDER.index(b))
+
+def farthest(c):
+    i = ORDER.index(Color(c))
+    return ORDER[(i - 1) % N]
+
+print("R -> ", farthest(Color.R))
+print("B -> ", farthest(Color.B))
+# print(farthest(Color.O))
+# part2()
