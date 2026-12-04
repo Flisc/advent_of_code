@@ -1,3 +1,4 @@
+import math
 import pprint
 import os
 import pprint
@@ -22,6 +23,7 @@ if PRINT_ENABLED:
 
 def part1():
     global_counter = 0
+    comb_counter = 0
     # print(["".join(p) for p in permutations("BGV")])
     # print(["".join(p) for p in product("RGB", repeat=3)])
     # print(["".join(p) for p in product("RV", repeat=3)])
@@ -31,9 +33,9 @@ def part1():
         seq = set()
         for c in line:
             seq.add(c)
-        print('sequence', seq)
+        print('sequence-list', seq)
         seq_list = list(seq)
-        combinations = ["".join(p) for p in product("".join(seq), repeat=len(line))]
+        combinations = ["".join(p) for p in product("".join(seq), repeat=len(seq))]
         # print("combinations:", combinations)
         """
         tre sa modific size-ul la repeat sa fie format din seq_list, si apoi pentru fiecare combinatie trebuie sa dau repeat
@@ -41,20 +43,27 @@ def part1():
         """
         for i, combination in enumerate(combinations):
             match = True
+            combination_mux = combination * math.ceil(len(line)/len(combination))
             for j, c in enumerate(line):
                 if c != "?":
-                    if combination[j] != line[j]:
+                    if combination_mux[j] != line[j]:
                         match = False
             if match:
+
+                print("original line  = ", "".join(line))
+                print("combination_mux= ", combination_mux)
                 min_command = len([x for x in seq_list if x != "?"])
                 if len(seq_list) == 1 and "?" in seq_list :
                     min_command = 1
                 global_counter += min_command
-                print('match', combination, 'size=', min_command)
+                comb_counter += len(set(combination))
+                print('match', combination, 'size=', min_command, 'combination-size=', len(combination))
+
                 break
 
 
     print("commands= ", global_counter)
+    print("comb_counter= ", comb_counter)
 
 
 part1()
