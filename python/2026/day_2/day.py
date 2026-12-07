@@ -90,5 +90,6 @@ def farthest(c):
 
 print("R -> ", farthest(Color.R))
 print("B -> ", farthest(Color.B))
+
 # print(farthest(Color.O))
 # part2()
